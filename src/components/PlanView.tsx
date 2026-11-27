@@ -49,7 +49,7 @@ interface PlanViewProps {
   onToggleGoalStatus: (goalId: string) => void;
   onAddCategory: (cat: Omit<Category, 'id' | 'active'>) => void;
   onImportState: (newState: FinanceState) => void;
-  onResetDemoData: () => void;
+  onClearAllData: () => void;
   onDrilldownLedger: (filter: LedgerDrilldownFilter) => void;
   onOpenGuide: () => void;
   onNotify: (msg: string) => void;
@@ -67,7 +67,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
   onToggleGoalStatus,
   onAddCategory,
   onImportState,
-  onResetDemoData,
+  onClearAllData,
   onDrilldownLedger,
   onOpenGuide,
   onNotify,
@@ -594,6 +594,14 @@ export const PlanView: React.FC<PlanViewProps> = ({
             </form>
           )}
 
+          {filteredGoals.length === 0 ? (
+            <div className="rounded-2xl border border-[#2A3038] bg-[#1B1F24] px-4 py-12 text-center">
+              <p className="text-sm font-medium text-[#D1D7DF]">No savings goals yet</p>
+              <p className="mt-1 text-xs text-[#9AA3AE]">
+                Set a target for an emergency fund, gadget, or trip and track contributions here.
+              </p>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredGoals.map((goal) => {
               const pct =
@@ -683,6 +691,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
               );
             })}
           </div>
+          )}
         </section>
       )}
 
@@ -837,19 +846,19 @@ export const PlanView: React.FC<PlanViewProps> = ({
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
                 >
                   <RotateCcw className="h-4 w-4" />
-                  <span>Reset Sample Data</span>
+                  <span>Clear All Data</span>
                 </button>
               ) : (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
-                      onResetDemoData();
+                      onClearAllData();
                       setConfirmReset(false);
                     }}
                     className="min-h-[44px] rounded-xl bg-rose-500 px-4 py-2 text-xs font-semibold text-white"
                   >
-                    Confirm Reset
+                    Confirm Clear
                   </button>
                   <button
                     type="button"

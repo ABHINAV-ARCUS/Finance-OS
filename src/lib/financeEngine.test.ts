@@ -12,6 +12,7 @@ import {
   parseImportedState,
   validateTransactionInput,
 } from './financeEngine';
+import {createCleanState} from './seedData';
 import type {FinanceState, Transaction} from '../types/finance';
 
 function makeBaseState(): FinanceState {
@@ -458,4 +459,24 @@ test('Budget chart data aggregates totals and marks over-limit categories accura
   assert.equal(chart.rows[0].health, 'healthy');
   assert.equal(chart.rows[1].health, 'over');
   assert.equal(chart.rows[1].remaining, -600);
+});
+
+test('Clean initial state starts at ₹0 with zero sample transactions, budgets, or goals', () => {
+  const clean = createCleanState();
+  assert.equal(clean.transactions.length, 0);
+  assert.equal(clean.budgets.length, 0);
+  assert.equal(clean.goals.length, 0);
+  assert.equal(clean.auditLog.length, 0);
+  assert.equal(clean.accounts.length, 2);
+  assert.ok(clean.accounts.every((a) => a.openingBalance === 0));
+  assert.ok(clean.categories.some((c) => c.direction === 'expense'));
+  assert.ok(clean.categories.some((c) => c.direction === 'income'));
+
+  const summary = calculateDashboardSummary(clean, 'all', 'this_month', REF_DATE);
+  assert.equal(summary.availableBalance, 0);
+  assert.equal(summary.income, 0);
+  assert.equal(summary.netSpending, 0);
+  assert.equal(summary.netCashFlow, 0);
+  assert.equal(summary.pendingCount, 0);
+  assert.equal(summary.savingsRate, null);
 });

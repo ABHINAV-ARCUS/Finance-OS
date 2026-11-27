@@ -8,6 +8,19 @@ interface SpendingTrendChartProps {
 
 export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({data}) => {
   const [selectedIndex, setSelectedIndex] = useState<number>(Math.max(0, data.length - 1));
+  const hasAnyData = data.some((d) => d.income > 0 || d.netSpending > 0);
+
+  if (!hasAnyData) {
+    return (
+      <div className="flex h-[185px] flex-col items-center justify-center text-center">
+        <p className="text-sm font-medium text-[#D1D7DF]">No cash flow history yet</p>
+        <p className="mt-1 text-xs text-[#9AA3AE]">
+          Add your first income or expense to see your 6-month trend.
+        </p>
+      </div>
+    );
+  }
+
   const safeIndex = Math.min(selectedIndex, Math.max(0, data.length - 1));
   const activePoint = data[safeIndex];
 

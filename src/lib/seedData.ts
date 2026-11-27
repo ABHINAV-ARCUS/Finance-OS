@@ -8,6 +8,154 @@ function dateInMonth(monthKey: string, day: number): string {
   return `${monthKey}-${String(clamped).padStart(2, '0')}`;
 }
 
+export const DEFAULT_CATEGORIES: Category[] = [
+  // Income categories (from Blueprint Page 13)
+  {
+    id: 'cat_allowance',
+    name: 'Family allowance',
+    direction: 'income',
+    applicableScopes: ['personal', 'family'],
+    color: '#22C55E',
+    active: true,
+  },
+  {
+    id: 'cat_freelance',
+    name: 'Freelance income',
+    direction: 'income',
+    applicableScopes: ['personal', 'business'],
+    color: '#3B82F6',
+    active: true,
+  },
+  {
+    id: 'cat_project_rev',
+    name: 'Project revenue',
+    direction: 'income',
+    applicableScopes: ['business'],
+    color: '#0EA5E9',
+    active: true,
+  },
+  {
+    id: 'cat_family_pool',
+    name: 'Household contribution',
+    direction: 'income',
+    applicableScopes: ['family'],
+    color: '#A855F7',
+    active: true,
+  },
+  {
+    id: 'cat_interest',
+    name: 'Interest & cashback',
+    direction: 'income',
+    applicableScopes: ['personal', 'business', 'family'],
+    color: '#10B981',
+    active: true,
+  },
+
+  // Expense categories (from Blueprint Page 13)
+  {
+    id: 'cat_food',
+    name: 'Food & groceries',
+    direction: 'expense',
+    applicableScopes: ['personal', 'family'],
+    color: '#FF7417',
+    active: true,
+  },
+  {
+    id: 'cat_transport',
+    name: 'Transport',
+    direction: 'expense',
+    applicableScopes: ['personal', 'business', 'family'],
+    color: '#3B82F6',
+    active: true,
+  },
+  {
+    id: 'cat_software',
+    name: 'Software & tools',
+    direction: 'expense',
+    applicableScopes: ['personal', 'business'],
+    color: '#8B5CF6',
+    active: true,
+  },
+  {
+    id: 'cat_components',
+    name: 'Project costs',
+    direction: 'expense',
+    applicableScopes: ['business'],
+    color: '#06B6D4',
+    active: true,
+  },
+  {
+    id: 'cat_education',
+    name: 'College & books',
+    direction: 'expense',
+    applicableScopes: ['personal'],
+    color: '#F59E0B',
+    active: true,
+  },
+  {
+    id: 'cat_bills',
+    name: 'Utilities & bills',
+    direction: 'expense',
+    applicableScopes: ['family', 'personal'],
+    color: '#EC4899',
+    active: true,
+  },
+  {
+    id: 'cat_entertainment',
+    name: 'Dining & leisure',
+    direction: 'expense',
+    applicableScopes: ['personal', 'family'],
+    color: '#14B8A6',
+    active: true,
+  },
+  {
+    id: 'cat_misc',
+    name: 'Miscellaneous',
+    direction: 'expense',
+    applicableScopes: ['personal', 'business', 'family'],
+    color: '#64748B',
+    active: true,
+  },
+];
+
+export function createCleanState(): FinanceState {
+  const accounts: Account[] = [
+    {
+      id: 'acc_bank_main',
+      name: 'Bank Account',
+      type: 'bank',
+      institution: 'Primary Bank',
+      openingBalance: 0,
+      currency: 'INR',
+      ownerScope: 'personal',
+      active: true,
+      reconciliations: [],
+    },
+    {
+      id: 'acc_cash_main',
+      name: 'Cash',
+      type: 'cash',
+      institution: 'On hand',
+      openingBalance: 0,
+      currency: 'INR',
+      ownerScope: 'personal',
+      active: true,
+      reconciliations: [],
+    },
+  ];
+
+  return {
+    version: 1,
+    currency: 'INR',
+    accounts,
+    categories: DEFAULT_CATEGORIES.map((c) => ({...c, applicableScopes: [...c.applicableScopes]})),
+    transactions: [],
+    budgets: [],
+    goals: [],
+    auditLog: [],
+  };
+}
+
 export function createSeedState(referenceDate: Date = new Date()): FinanceState {
   const m0 = getMonthKey(referenceDate); // Current month
   const m1 = shiftMonthKey(m0, -1); // Last month
@@ -74,115 +222,10 @@ export function createSeedState(referenceDate: Date = new Date()): FinanceState 
     },
   ];
 
-  const categories: Category[] = [
-    // Income categories (from Blueprint Page 13)
-    {
-      id: 'cat_allowance',
-      name: 'Family allowance',
-      direction: 'income',
-      applicableScopes: ['personal', 'family'],
-      color: '#22C55E',
-      active: true,
-    },
-    {
-      id: 'cat_freelance',
-      name: 'Freelance income',
-      direction: 'income',
-      applicableScopes: ['personal', 'business'],
-      color: '#3B82F6',
-      active: true,
-    },
-    {
-      id: 'cat_project_rev',
-      name: 'Project revenue',
-      direction: 'income',
-      applicableScopes: ['business'],
-      color: '#0EA5E9',
-      active: true,
-    },
-    {
-      id: 'cat_family_pool',
-      name: 'Household contribution',
-      direction: 'income',
-      applicableScopes: ['family'],
-      color: '#A855F7',
-      active: true,
-    },
-    {
-      id: 'cat_interest',
-      name: 'Interest & cashback',
-      direction: 'income',
-      applicableScopes: ['personal', 'business', 'family'],
-      color: '#10B981',
-      active: true,
-    },
-
-    // Expense categories (from Blueprint Page 13)
-    {
-      id: 'cat_food',
-      name: 'Food & groceries',
-      direction: 'expense',
-      applicableScopes: ['personal', 'family'],
-      color: '#FF7417',
-      active: true,
-    },
-    {
-      id: 'cat_transport',
-      name: 'Transport',
-      direction: 'expense',
-      applicableScopes: ['personal', 'business', 'family'],
-      color: '#3B82F6',
-      active: true,
-    },
-    {
-      id: 'cat_software',
-      name: 'Software & tools',
-      direction: 'expense',
-      applicableScopes: ['personal', 'business'],
-      color: '#8B5CF6',
-      active: true,
-    },
-    {
-      id: 'cat_components',
-      name: 'Project costs',
-      direction: 'expense',
-      applicableScopes: ['business'],
-      color: '#06B6D4',
-      active: true,
-    },
-    {
-      id: 'cat_education',
-      name: 'College & books',
-      direction: 'expense',
-      applicableScopes: ['personal'],
-      color: '#F59E0B',
-      active: true,
-    },
-    {
-      id: 'cat_bills',
-      name: 'Utilities & bills',
-      direction: 'expense',
-      applicableScopes: ['family', 'personal'],
-      color: '#EC4899',
-      active: true,
-    },
-    {
-      id: 'cat_entertainment',
-      name: 'Dining & leisure',
-      direction: 'expense',
-      applicableScopes: ['personal', 'family'],
-      color: '#14B8A6',
-      active: true,
-    },
-    {
-      id: 'cat_misc',
-      name: 'Miscellaneous',
-      direction: 'expense',
-      applicableScopes: ['personal', 'business', 'family'],
-      color: '#64748B',
-      active: true,
-    },
-  ];
+  const categories: Category[] = DEFAULT_CATEGORIES.map((c) => ({
+    ...c,
+    applicableScopes: [...c.applicableScopes],
+  }));
 
   const transactions: Transaction[] = [
     // --- Current Month (m0) ---

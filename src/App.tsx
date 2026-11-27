@@ -36,7 +36,7 @@ import {
   getTodayISO,
   toPaise,
 } from './lib/financeEngine';
-import {loadFinanceState, resetFinanceStateToSeed, saveFinanceState} from './lib/storage';
+import {clearFinanceState, loadFinanceState, saveFinanceState} from './lib/storage';
 import {CommandCentreView} from './components/CommandCentreView';
 import {LedgerView} from './components/LedgerView';
 import {AccountsView} from './components/AccountsView';
@@ -570,9 +570,9 @@ export default function App() {
               onToggleGoalStatus={handleToggleGoalStatus}
               onAddCategory={handleAddCategory}
               onImportState={(newState) => setState(newState)}
-              onResetDemoData={() => {
-                setState(resetFinanceStateToSeed());
-                notify('Sample data restored');
+              onClearAllData={() => {
+                setState(clearFinanceState());
+                notify('All data cleared');
               }}
               onDrilldownLedger={handleDrilldownLedger}
               onOpenGuide={() => setGuideOpen(true)}

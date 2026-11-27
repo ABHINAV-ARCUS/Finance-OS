@@ -1,23 +1,23 @@
 import type {FinanceState} from '../types/finance';
 import {parseImportedState} from './financeEngine';
-import {createSeedState} from './seedData';
+import {createCleanState} from './seedData';
 
-const STORAGE_KEY = 'finance_os_state_v1';
+const STORAGE_KEY = 'finance_os_state_v2';
 
 export function loadFinanceState(): FinanceState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const seed = createSeedState();
-      saveFinanceState(seed);
-      return seed;
+      const clean = createCleanState();
+      saveFinanceState(clean);
+      return clean;
     }
     const {state} = parseImportedState(raw);
     if (state) return state;
   } catch {
-    // Fallback to seed state if storage is unavailable
+    // Fallback to clean state if storage is unavailable
   }
-  return createSeedState();
+  return createCleanState();
 }
 
 export function saveFinanceState(state: FinanceState): void {
@@ -28,10 +28,10 @@ export function saveFinanceState(state: FinanceState): void {
   }
 }
 
-export function resetFinanceStateToSeed(): FinanceState {
-  const seed = createSeedState();
-  saveFinanceState(seed);
-  return seed;
+export function clearFinanceState(): FinanceState {
+  const clean = createCleanState();
+  saveFinanceState(clean);
+  return clean;
 }
 
 export function downloadTextFile(filename: string, content: string, mimeType: string): void {
