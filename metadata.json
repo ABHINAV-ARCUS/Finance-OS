@@ -1,0 +1,6 @@
+{
+  "name": "FINANCE OS",
+  "description": "A simple, mobile-first financial command centre for personal, business, and family money.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
