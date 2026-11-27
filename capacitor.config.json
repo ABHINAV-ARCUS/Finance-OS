@@ -1,0 +1,8 @@
+{
+  "appId": "com.financeos.app",
+  "appName": "Finance OS",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#111316"
+  }
+}
